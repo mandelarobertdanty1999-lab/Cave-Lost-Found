@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavendish Lost & Found — Sign In</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f3f5f9;
+            --surface: #ffffff;
+            --surface-strong: #eef1f8;
+            --border: #d7dbe8;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --primary: #0f1d47;
+            --shadow: 0 28px 80px rgba(15, 23, 42, 0.12);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(15, 29, 71, 0.08), transparent 32%),
+                        linear-gradient(180deg, #f8fafc 0%, #f3f5f9 100%);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .page {
+            width: min(100%, 560px);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            margin-bottom: 18px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .brand-logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .brand-title {
+            font-size: clamp(1.8rem, 2vw, 2.4rem);
+            letter-spacing: -0.04em;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            margin: 10px 0 0;
+            font-size: 0.96rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 34px 32px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px 14px 46px;
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--surface-strong);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: rgba(15, 29, 71, 0.24);
+            box-shadow: 0 0 0 4px rgba(15, 29, 71, 0.08);
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .checkbox input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .link-text {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link-text:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 18px;
+            border: none;
+            border-radius: 14px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            background: #111f4f;
+        }
+
+        .helper-text {
+            margin: 26px 0 0;
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .helper-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-top: 30px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            padding-top: 18px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .footer strong {
+            color: var(--text);
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 18px;
+            }
+
+            .card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="brand">
+            <div class="brand-logo" aria-hidden="true">
+                <img src="./images/cavendish-university-uganda-cuu-logo-png_seeklogo-550298.png" alt="Lost and found logo">
+            </div>
+            <h1 class="brand-title">Cavendish Lost & Found</h1>
+            <p class="brand-subtitle">Secure access for the CUU community</p>
+        </header>
+
+        <main class="card" aria-labelledby="signin-heading">
+            <h2 id="signin-heading" style="font-size:1.2rem; margin:0 0 22px; color: var(--text);">Sign in to continue</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userId">Student/Staff ID or Email</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">&#128100;</span>
+                        <input id="userId" name="userId" type="text" placeholder="e.g. CUU257891" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">&#128274;</span>
+                        <input id="password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="checkbox">
+                        <input type="checkbox" name="remember" id="remember">
+                        Remember me
+                    </label>
+                    <a class="link-text" href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+
+            <p class="helper-text">
+                Don't have an account? <a href="#">Create an Account</a><br>
+                Need help? <a href="#">Contact Support</a>
+            </p>
+        </main>
+
+        <footer class="footer">
+            <span>CAVENDISH UNIVERSITY UGANDA</span><br>
+            <span>© 2026 Cavendish University Uganda. All Rights Reserved.</span>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            var userId = document.getElementById('userId').value.trim();
+            var password = document.getElementById('password').value.trim();
+
+            if (!userId || !password) {
+                alert('Please enter both your student/staff ID and password.');
+                return;
+            }
+
+            // In a real app, replace this with a call to your authentication endpoint.
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
