@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavendish Lost & Found — Dashboard</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f7f8fb;
+            --surface: #ffffff;
+            --surface-strong: #eef0f6;
+            --border: #d9dde6;
+            --border-soft: rgba(15, 33, 70, 0.08);
+            --text: #101f43;
+            --muted: #67738b;
+            --muted-strong: #414c67;
+            --primary: #0f2148;
+            --primary-soft: #f4f6fd;
+            --accent: #f3c212;
+            --accent-soft: #fff5cd;
+            --success: #1c7c47;
+            --info: #0f2b6e;
+            --shadow: 0 24px 50px rgba(15, 33, 70, 0.08);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f7f8fb 0%, #eef1f7 100%);
+            color: var(--text);
+        }
+
+        img { display: block; max-width: 100%; }
+        button, input, select, textarea { font: inherit; }
+        a { color: inherit; text-decoration: none; }
+
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 20px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a.active,
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -8px;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1rem;
+            color: var(--muted-strong);
+        }
+
+        .nav-actions .profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: var(--surface);
+            font-weight: 700;
+        }
+
+        .section-header {
+            margin: 28px 0 18px;
+        }
+
+        .section-header h1 {
+            margin: 0;
+            font-size: clamp(2rem, 2.5vw, 2.5rem);
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .section-header p {
+            margin: 12px 0 0;
+            color: var(--muted);
+            max-width: 760px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 14px;
+        }
+
+        .summary-card .summary-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .summary-card .summary-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-soft);
+            color: var(--info);
+            font-size: 1.2rem;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .alerts-panel {
+            display: grid;
+            gap: 18px;
+        }
+
+        .alerts-panel h2 {
+            margin: 0;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .alert-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 14px;
+        }
+
+        .alert-card.small {
+            padding: 14px;
+        }
+
+        .alert-title {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.98rem;
+        }
+
+        .alert-status {
+            border-radius: 999px;
+            padding: 4px 10px;
+            background: #ffece2;
+            color: #b94f1b;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .alert-card img {
+            width: 100%;
+            border-radius: 14px;
+            max-height: 140px;
+            object-fit: cover;
+        }
+
+        .alert-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .alert-card small {
+            color: var(--border-soft);
+            font-size: 0.85rem;
+        }
+
+        .view-all {
+            margin-top: 6px;
+            display: inline-flex;
+            width: 100%;
+            justify-content: center;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-soft);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reports-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .reports-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .reports-card-header h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .reports-card-header .search-wrapper {
+            min-width: 240px;
+            width: 100%;
+        }
+
+        .reports-card-header input {
+            width: 100%;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 12px 16px;
+            background: var(--surface-strong);
+            color: var(--text);
+        }
+
+        .reports-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .reports-table thead th {
+            text-align: left;
+            padding: 16px 12px 10px;
+            color: var(--muted);
+            font-size: 0.86rem;
+            letter-spacing: 0.01em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .reports-table tbody tr {
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .reports-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .reports-table td {
+            padding: 16px 12px;
+            vertical-align: middle;
+        }
+
+        .report-item {
+            display: grid;
+            gap: 6px;
+        }
+
+        .report-item strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .report-item span {
+            color: var(--muted);
+            font-size: 0.92rem;
+            display: block;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .status-searching { color: #ad7800; background: #fff4d1; }
+        .status-found { color: #216e3a; background: #e7f7eb; }
+        .status-claimed { color: #1f3b78; background: #e8efff; }
+        .status-closed { color: #5a6274; background: #f0f2f7; }
+
+        .action-link,
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        .action-link {
+            color: var(--primary);
+        }
+
+        .action-button {
+            color: #ffffff;
+            background: var(--text);
+            border-color: var(--text);
+        }
+
+        .view-all-reports {
+            display: inline-flex;
+            margin-top: 16px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 44px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(15, 33, 70, 0.08);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        @media (max-width: 980px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .reports-card { order: 2; }
+            .alerts-panel { order: 1; }
+        }
+
+        @media (max-width: 680px) {
+            .topbar { flex-wrap: wrap; }
+            .nav-links { width: 100%; justify-content: flex-start; }
+            .summary-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="home.html">Cavendish Lost & Found</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="home.html">Home</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reportitem.html">Report</a>
+                <a class="active" href="dashboard.html">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <span aria-label="Notifications">🔔</span>
+                <span class="profile-pill" aria-label="Student ID">ST10294</span>
+            </div>
+        </header>
+
+        <section class="section-header">
+            <h1>Student Dashboard</h1>
+            <p>Welcome back, Cavendish Student. Track your reports and check for matches.</p>
+        </section>
+
+        <div class="dashboard-grid">
+            <div>
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-meta">
+                            <span class="summary-icon">📄</span>
+                            <span>04</span>
+                        </div>
+                        <h3>Active Reports</h3>
+                        <p>Pending investigation</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-meta">
+                            <span class="summary-icon">🔎</span>
+                            <span>02</span>
+                        </div>
+                        <h3>Items Found</h3>
+                        <p>Ready for collection</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-meta">
+                            <span class="summary-icon">✅</span>
+                            <span>12</span>
+                        </div>
+                        <h3>Resolved</h3>
+                        <p>Successfully returned</p>
+                    </article>
+                </div>
+
+                <section class="reports-card" aria-labelledby="reports-heading">
+                    <div class="reports-card-header">
+                        <h2 id="reports-heading">My Reports</h2>
+                        <div class="search-wrapper">
+                            <input type="search" placeholder="Filter reports..." aria-label="Filter reports">
+                        </div>
+                    </div>
+
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>Item details</th>
+                                <th>Date reported</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="report-item">
+                                        <strong>MacBook Air (Space Gray)</strong>
+                                        <span>Lost: Computer Lab 3</span>
+                                    </div>
+                                </td>
+                                <td>Oct 24, 2024</td>
+                                <td><span class="status-pill status-searching">Searching</span></td>
+                                <td><a class="action-link" href="#">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="report-item">
+                                        <strong>Business Law Textbook</strong>
+                                        <span>Lost: Student Lounge</span>
+                                    </div>
+                                </td>
+                                <td>Oct 20, 2024</td>
+                                <td><span class="status-pill status-found">Found</span></td>
+                                <td><button class="action-button">Claim</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="report-item">
+                                        <strong>Dorm Keys (Blue Lanyard)</strong>
+                                        <span>Lost: Sports Field</span>
+                                    </div>
+                                </td>
+                                <td>Oct 15, 2024</td>
+                                <td><span class="status-pill status-claimed">Claimed</span></td>
+                                <td><span class="action-link">Resolved</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="report-item">
+                                        <strong>Black Umbrella</strong>
+                                        <span>Lost: Cafeteria</span>
+                                    </div>
+                                </td>
+                                <td>Sept 30, 2024</td>
+                                <td><span class="status-pill status-closed">Closed</span></td>
+                                <td><a class="action-link" href="#">Details</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <a class="view-all-reports" href="#">View All Reports →</a>
+                </section>
+            </div>
+
+            <aside class="alerts-panel" aria-labelledby="alerts-heading">
+                <h2 id="alerts-heading">Match Alerts</h2>
+                <article class="alert-card">
+                    <div class="alert-title">
+                        <span>Potential Match:</span>
+                        <span class="alert-status">NEW</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80" alt="Wallet alert image">
+                    <p>A black wallet was turned in at the Main Library Reception.</p>
+                    <small>2 hours ago</small>
+                </article>
+                <article class="alert-card">
+                    <div class="alert-title">Match: Sony Headphones</div>
+                    <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=900&q=80" alt="Headphones alert image">
+                    <p>Security reported an item matching your “Silver Sony WH-1000” report.</p>
+                    <small>Yesterday</small>
+                </article>
+                <article class="alert-card">
+                    <div class="alert-title">Match: Water Bottle</div>
+                    <img src="https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=900&q=80" alt="Water bottle alert image">
+                    <p>The item found at Block B was not yours. Report updated.</p>
+                    <small>3 days ago</small>
+                </article>
+                <button class="view-all">View All Notifications</button>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <span>© 2026 Cavendish University Uganda. All Rights Reserved.</span>
+            <div class="footer-links">
+                <a href="#">Campus Security</a>
+                <a href="#">Student Affairs</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
